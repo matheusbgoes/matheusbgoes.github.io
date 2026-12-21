@@ -301,12 +301,12 @@ export function MetricsSection({ lang }: MetricsSectionProps) {
                     {lang === "en"
                       ? "recent public pushes ·"
                       : "pushes públicos recentes ·"}{" "}
-                    {gh.followers}{" "}
-                    {lang === "en" ? "followers ·" : "seguidores ·"}{" "}
-                    {gh.totalStars} stars ·{" "}
+                    {gh.publicRepos}{" "}
+                    {lang === "en" ? "public repos ·" : "repositórios públicos ·"}{" "}
                     {lang === "en"
                       ? "20+ verified AI & Cloud certs"
                       : "20+ certificações IA & Cloud"}
+                    {gh.totalStars > 0 ? ` · ${gh.totalStars} stars` : ""}
                   </p>
                 </div>
 
@@ -599,8 +599,8 @@ export function MetricsSection({ lang }: MetricsSectionProps) {
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#555555]">
                       {lang === "en"
-                        ? "This space is prepared to display your solved problems, difficulty breakdown, and streak as soon as you start your LeetCode track. Update LEETCODE_CONFIG inside src/data/portfolioData.ts and set enabled: true."
-                        : "Este espaço já está estruturado para exibir problemas resolvidos, distribuição por nível e sequência assim que você iniciar sua conta no LeetCode. Basta preencher LEETCODE_CONFIG em src/data/portfolioData.ts com enabled: true."}
+                        ? "This space is prepared to display solved problems, difficulty breakdown, and daily streaks once my LeetCode practice track is live."
+                        : "Este espaço está preparado para exibir problemas resolvidos, distribuição por nível e sequência diária assim que minha trilha no LeetCode estiver ativa."}
                     </p>
                   </div>
 

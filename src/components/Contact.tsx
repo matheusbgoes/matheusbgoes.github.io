@@ -20,25 +20,33 @@ export function Contact({ lang, onOpenResumeModal }: ContactProps) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setStatus("sending");
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
     try {
+      const formData = new FormData();
+      formData.append("name", name.trim());
+      formData.append("email", email.trim());
+      formData.append(
+        "_subject",
+        subject.trim() || `Portfolio Contact from ${name.trim()}`
+      );
+      formData.append("message", message.trim());
+
       const res = await fetch(
         `https://formsubmit.co/ajax/${PROFILE_META.email}`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            _subject:
-              subject.trim() || `Portfolio Contact from ${name.trim()}`,
-            message: message.trim(),
-          }),
+          headers: { Accept: "application/json" },
+          body: formData,
+          signal: controller.signal,
         }
       );
-      const data = (await res.json()) as { success?: string | boolean; message?: string };
+      const data = (await res.json()) as {
+        success?: string | boolean;
+        message?: string;
+      };
       const isOk =
         res.ok && (data.success === true || data.success === "true");
       if (!isOk) throw new Error(data.message || "Form delivery error");
@@ -49,6 +57,8 @@ export function Contact({ lang, onOpenResumeModal }: ContactProps) {
       setMessage("");
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   }
 

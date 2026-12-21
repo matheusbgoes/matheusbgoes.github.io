@@ -93,7 +93,7 @@ export function RubiksCube3D() {
           end: "bottom top",
           scrub: 0.6,
           onUpdate: () => {
-            setExplodeFactor(state.explode);
+            setExplodeFactor(state.explode < 0.015 ? 0 : state.explode);
           },
         },
       });
@@ -142,7 +142,6 @@ export function RubiksCube3D() {
           height: 0,
           transformStyle: "preserve-3d",
           transform: `rotateX(${angle.rx + pointerOffset.rx}deg) rotateY(${angle.ry + pointerOffset.ry + explodeFactor * 42}deg) scale(${1 - explodeFactor * 0.14})`,
-          opacity: Math.max(0.15, 1 - explodeFactor * 0.78),
         }}
       >
         {CUBIES.map((c) => {
@@ -167,6 +166,7 @@ export function RubiksCube3D() {
             border: `1.6px solid ${borderColor}`,
             backfaceVisibility: "visible",
             boxSizing: "border-box",
+            opacity: Math.max(0.2, 1 - explodeFactor * 0.75),
           };
 
           return (

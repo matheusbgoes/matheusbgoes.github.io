@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -10,6 +12,8 @@ import { Contact } from "./components/Contact";
 import { ResumeModal } from "./components/ResumeModal";
 import { Lang } from "./data/portfolioData";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const SECTION_IDS = [
   "about",
   "milestones",
@@ -20,16 +24,40 @@ const SECTION_IDS = [
 ];
 
 function FloatingWireframeCubes() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
   const cubes = [
-    { top: "14%", left: "6%", size: 42, rot: 14, emerald: false },
-    { top: "27%", right: "7%", size: 54, rot: -18, emerald: true },
-    { top: "48%", left: "4%", size: 38, rot: 22, emerald: true },
-    { top: "67%", right: "5%", size: 46, rot: -12, emerald: false },
-    { top: "86%", left: "8%", size: 36, rot: 9, emerald: false },
+    { top: "14%", left: "5%", size: 40, rot: 14, emerald: false, speed: -90 },
+    { top: "26%", right: "6%", size: 52, rot: -18, emerald: true, speed: 120 },
+    { top: "48%", left: "3%", size: 36, rot: 22, emerald: true, speed: -140 },
+    { top: "68%", right: "5%", size: 46, rot: -12, emerald: false, speed: 100 },
+    { top: "86%", left: "8%", size: 36, rot: 9, emerald: false, speed: -80 },
   ];
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".bg-wire-cube").forEach((el, i) => {
+        const speed = cubes[i]?.speed ?? -90;
+        gsap.to(el, {
+          y: speed,
+          rotation: `+=${i % 2 === 0 ? 45 : -45}`,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.9,
+          },
+        });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div
+      ref={containerRef}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-45"
       aria-hidden="true"
     >
@@ -37,6 +65,7 @@ function FloatingWireframeCubes() {
         <svg
           key={idx}
           viewBox="0 0 64 64"
+          className="bg-wire-cube"
           style={{
             position: "absolute",
             top: c.top,

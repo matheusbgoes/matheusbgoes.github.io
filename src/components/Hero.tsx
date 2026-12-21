@@ -1,97 +1,11 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { HERO_PHRASES, Lang, PROFILE_META, UI_COPY } from "../data/portfolioData";
+import { RubiksCube3D } from "./RubiksCube3D";
 
 interface HeroProps {
   lang: Lang;
   onOpenResumeModal: () => void;
-}
-
-/**
- * Isometric 3x3 wireframe Rubik's cube matching the reference aesthetic,
- * with crisp charcoal outlines, white tiles, and subtle emerald corner highlights.
- */
-function IsometricRubiksCube() {
-  const tiles = [0, 1, 2];
-
-  return (
-    <div
-      id="hero-cube-anchor"
-      className="hero-cube-float relative mx-auto w-[280px] sm:w-[340px] md:w-[390px] select-none"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 420 420"
-        className="w-full h-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.06)]"
-      >
-        <g transform="translate(210, 210) rotate(-6)">
-          {/* Top face */}
-          <g transform="translate(0, -10)">
-            {tiles.map((row) =>
-              tiles.map((col) => {
-                const x = (col - row) * 34;
-                const y = (col + row) * 19.5 - 120;
-                const isEmerald =
-                  (row === 0 && col === 1) || (row === 2 && col === 2);
-                return (
-                  <polygon
-                    key={`t-${row}-${col}`}
-                    points={`${x},${y} ${x + 31},${y + 18} ${x},${y + 36} ${x - 31},${y + 18}`}
-                    fill={isEmerald ? "#ECFDF5" : "#FFFFFF"}
-                    stroke={isEmerald ? "#10B981" : "#1A1A1A"}
-                    strokeWidth="2.1"
-                    strokeLinejoin="round"
-                  />
-                );
-              })
-            )}
-          </g>
-
-          {/* Left face */}
-          <g transform="translate(0, -10)">
-            {tiles.map((row) =>
-              tiles.map((col) => {
-                const x = col * 34 - 102;
-                const y = col * 19.5 + row * 39 - 4;
-                const isEmerald = row === 1 && col === 2;
-                return (
-                  <polygon
-                    key={`l-${row}-${col}`}
-                    points={`${x},${y} ${x + 31},${y + 18} ${x + 31},${y + 53} ${x},${y + 35}`}
-                    fill={isEmerald ? "#D1FAE5" : "#FFFFFF"}
-                    stroke={isEmerald ? "#10B981" : "#1A1A1A"}
-                    strokeWidth="2.1"
-                    strokeLinejoin="round"
-                  />
-                );
-              })
-            )}
-          </g>
-
-          {/* Right face */}
-          <g transform="translate(0, -10)">
-            {tiles.map((row) =>
-              tiles.map((col) => {
-                const x = col * 34 + 3;
-                const y = (2 - col) * 19.5 + row * 39 + 15;
-                const isEmerald = row === 0 && col === 0;
-                return (
-                  <polygon
-                    key={`r-${row}-${col}`}
-                    points={`${x},${y} ${x + 31},${y - 18} ${x + 31},${y + 17} ${x},${y + 35}`}
-                    fill={isEmerald ? "#ECFDF5" : "#FFFFFF"}
-                    stroke={isEmerald ? "#10B981" : "#1A1A1A"}
-                    strokeWidth="2.1"
-                    strokeLinejoin="round"
-                  />
-                );
-              })
-            )}
-          </g>
-        </g>
-      </svg>
-    </div>
-  );
 }
 
 export function Hero({ lang, onOpenResumeModal }: HeroProps) {
@@ -179,7 +93,7 @@ export function Hero({ lang, onOpenResumeModal }: HeroProps) {
           </div>
 
           <div className="md:col-span-6 flex justify-center">
-            <IsometricRubiksCube />
+            <RubiksCube3D />
           </div>
         </div>
       </div>
